@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثابت شات | تجربة تواصل عصرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #07090f;
+      --bg-surface: #0e131f;
+      --bg-card: rgba(20, 26, 40, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(99, 102, 241, 0.45);
+      --primary: #5865f2;
+      --primary-bright: #7c86ff;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(88, 101, 242, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.10), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg-deep);
+    }
+
+    /* خلفية شبكية خفيفة متحركة */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* شريط تقدم الإعلان في الأعلى */
+    .ad-progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--primary), var(--emerald));
+      box-shadow: 0 0 14px rgba(88, 101, 242, 0.8);
+      z-index: 100;
+      transition: width 0.25s linear;
+    }
+
+    /* الشريط العلوي */
+    header.topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1200px, calc(100% - 32px));
+      padding: 12px 24px;
+      border-radius: 18px;
+      background: rgba(12, 16, 26, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-logo svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-dot:hover,
+    .nav-dot.active {
+      color: #fff;
+      background: rgba(88, 101, 242, 0.16);
+      border-color: rgba(88, 101, 242, 0.4);
+    }
+
+    /* الحاوية العامة */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section.stage {
+      min-height: 100vh;
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 110px 0 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* قسم البداية (Hero) */
+    .hero-box {
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(88, 101, 242, 0.12);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      color: #c7d2fe;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 26px;
+      animation: floatY 4s ease-in-out infinite;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulse 1.8s infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5.8vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 15%, #7c86ff 55%, #38bdf8 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-cinematic), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4338ca);
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(88, 101, 242, 0.4);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 16px 40px rgba(88, 101, 242, 0.58);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* بطاقات الميزات الـ 5 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 48px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .stage.reverse .feature-grid {
+      grid-template-columns: 1.35fr 1fr;
+    }
+
+    .stage.reverse .feature-info {
+      order: 2;
+    }
+
+    .stage.reverse .feature-media-wrap {
+      order: 1;
+    }
+
+    /* أنيميشن الظهور السلس للمحتوى */
+    .reveal-text {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.85s var(--ease-cinematic), transform 0.85s var(--ease-cinematic);
+    }
+
+    .reveal-media {
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+      transition: opacity 0.95s var(--ease-cinematic) 0.12s, transform 0.95s var(--ease-cinematic) 0.12s;
+    }
+
+    .stage.in-view .reveal-text,
+    .stage.in-view .reveal-media {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(88, 101, 242, 0.14);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      color: var(--primary-bright);
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .step-num {
+      font-variant-numeric: tabular-nums;
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .feature-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .feature-desc {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* إطار عرض الصورة المتحركة */
+    .feature-media-wrap {
+      position: relative;
+    }
+
+    .media-glow {
+      position: absolute;
+      inset: -16px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 50%, rgba(88, 101, 242, 0.28), rgba(56, 189, 248, 0.12), transparent 70%);
+      filter: blur(28px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .media-frame {
+      position: relative;
+      z-index: 1;
+      border-radius: 22px;
+      background: #0b0f19;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      transition: transform 0.5s var(--ease-cinematic), border-color 0.3s ease;
+    }
+
+    .media-frame:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+
+    .media-frame.drag-over {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35), 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    /* شريط نافذة علوي أنيق مثل تطبيق سطح المكتب */
+    .window-bar {
+      height: 38px;
+      padding: 0 16px;
+      background: rgba(15, 20, 34, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; opacity: 0.8; }
+    .window-dots span:nth-child(2) { background: #f59e0b; opacity: 0.8; }
+    .window-dots span:nth-child(3) { background: #10b981; opacity: 0.8; }
+
+    .window-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .media-viewport {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background: #090d16;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .media-viewport img,
+    .media-viewport video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* العنصر الافتراضي الأنيق قبل رفع صورتك */
+    .placeholder-ui {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(88, 101, 242, 0.16), transparent 65%),
+        #0a0e18;
+    }
+
+    .placeholder-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(88, 101, 242, 0.15);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      color: var(--primary-bright);
+    }
+
+    .placeholder-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    /* زر رفع الصورة داخل الإطار (يختفي في وضع التسجيل النظيف) */
+    .upload-trigger {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 5;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(15, 20, 32, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .upload-trigger:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* الخاتمة */
+    .outro-card {
+      width: 100%;
+      padding: 64px 36px;
+      border-radius: 30px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top center, rgba(88, 101, 242, 0.22), transparent 60%),
+        rgba(17, 22, 36, 0.85);
+      border: 1px solid rgba(88, 101, 242, 0.3);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .outro-domain {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-weight: 800;
+      direction: ltr;
+      font-size: 1rem;
+    }
+
+    /* شريط استوديو تسجيل الفيديو العائم */
+    .studio-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(12, 16, 28, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .studio-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .studio-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .studio-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .studio-select {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .studio-select option {
+      background: #0f131f;
+      color: #fff;
+    }
+
+    /* وضع التسجيل النظيف (إخفاء أدوات الاستوديو وأزرار الرفع) */
+    body.clean-record .studio-dock,
+    body.clean-record .upload-trigger {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateX(-50%) translateY(20px);
+    }
+
+    body.clean-record .upload-trigger {
+      transform: none;
+    }
+
+    .clean-toast {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.92);
+      color: #042f2e;
+      font-weight: 800;
+      font-size: 0.88rem;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .clean-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    @media (max-width: 960px) {
+      .nav-dots { display: none; }
+      .feature-grid,
+      .stage.reverse .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .stage.reverse .feature-info,
+      .stage.reverse .feature-media-wrap {
+        order: unset;
+      }
+      .studio-dock {
+        width: calc(100% - 24px);
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-grid"></div>
+  <div class="ad-progress-bar" id="adProgressBar"></div>
+  <div class="clean-toast" id="cleanToast">تم تفعيل الوضع النظيف للتسجيل — اضغط H لإظهار الأدوات مجدداً</div>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M5 9H17L13.5 23M16 9L19.5 23L23.5 14L27 23" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>ثابت شات</span>
+    </div>
+
+    <nav class="nav-dots" aria-label="أقسام الميزات">
+      <a href="#feature-1" class="nav-dot">01 الهوية</a>
+      <a href="#feature-2" class="nav-dot">02 الأصدقاء</a>
+      <a href="#feature-3" class="nav-dot">03 الخلفيات</a>
+      <a href="#feature-4" class="nav-dot">04 الصوت والميمز</a>
+      <a href="#feature-5" class="nav-dot">05 الحظر و VIP</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- المقدمة (Hero) -->
+    <section class="stage in-view" id="hero">
+      <div class="hero-box reveal-text">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>منصة الدردشة العربية المتكاملة</span>
+        </div>
+        <h1 class="hero-title">
+          تواصلك أسرع وأوضح مع <br />
+          <span class="gradient-text">ثابت شات</span>
+        </h1>
+        <p class="hero-subtitle">
+          تجربة صوتية وكتابية متكاملة بتصميم داكن مريح للعين، عزل ضوضاء فوري، وتخصيص كامل لسيرفراتك ومظهرك الخاص.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startAutoPlay()">
+            ▶ بدء العرض الإعلاني التلقائي
+          </button>
+          <a href="#feature-1" class="btn btn-glass">
+            استكشف الميزات ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1) الهوية والشعار والواجهة الرئيسية -->
+    <section class="stage" id="feature-1">
+      <div class="feature-grid">
+        <div class="feature-info reveal-text">
+          <div class="step-badge">
+            <span class="step-num">01</span>
+            <span>الهوية والواجهة الرئيسية</span>
+          </div>
+          <h2 class="feature-title">هوية فريدة.. وواجهة تجمعك بأصدقائك</h2>
+          <p class="feature-desc">
+            تصميم داكن أنيق يضع سيرفراتك، حالة أصدقائك المتصلين، والمحادثات السريعة في متناول يدك من اللحظة الأولى مع إمكانية التبديل السلس بين الحسابات.
+          </p>
+          <div class="feature-tags">
+            <span class="tag"><span class="tag-dot" style="background: var(--cyan);"></span>شعار وهوية حصرية</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--primary);"></span>ملخص فوري للسيرفرات</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--emerald);"></span>اتصال ودردشة بنقرة</span>
+          </div>
+        </div>
+
+        <div class="feature-media-wrap reveal-media">
+          <div class="media-glow"></div>
+          <div class="media-frame drop-zone" data-slot="1">
+            <div class="window-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="window-title">ثابت شات — الواجهة الرئيسية</span>
+            </div>
+            <div class="media-viewport">
+              <!-- ضع مسار صورتك المتحركة هنا بدلاً من السطر المخفي -->
+              <img id="img-slot-1" src="" alt="الهوية والشعار والواجهة الرئيسية" style="display:none;" />
+              <div class="placeholder-ui" id="ph-slot-1">
+                <div class="placeholder-icon">🖼️</div>
+                <div class="placeholder-title">1. الهوية والشعار والواجهة الرئيسية</div>
+                <div class="placeholder-hint">اسحب الصورة المتحركة (GIF / PNG / MP4) وأفلتها هنا، أو اضغط زر الرفع بالأسفل</div>
+              </div>
+              <button class="upload-trigger" onclick="triggerUpload(1)">📁 اختيار صورة / GIF</button>
+              <input type="file" id="file-slot-1" accept="image/*,video/mp4,video/webm" hidden onchange="handleFileSelect(event, 1)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) إضافة الأصدقاء والـ ID من 10 أرقام والطلبات -->
+    <section class="stage reverse" id="feature-2">
+      <div class="feature-grid">
+        <div class="feature-info reveal-text">
+          <div class="step-badge">
+            <span class="step-num">02</span>
+            <span>نظام الأصدقاء والمعرفات</span>
+          </div>
+          <h2 class="feature-title">أضف أصدقاءك بسهولة عبر ID من 10 أرقام</h2>
+          <p class="feature-desc">
+            معرّف رقمي فريد من 10 أرقام قابل للتخصيص كل 30 يوماً، مع رابط ملف شخصي مباشر وإدارة منظمة لطلبات الصداقة الواردة والمرسلة.
+          </p>
+          <div class="feature-tags">
+            <span class="tag"><span class="tag-dot" style="background: var(--primary);"></span>ID رقمي (10 أرقام)</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--cyan);"></span>رابط ملف شخصي للمشاركة</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--emerald);"></span>تبويب منظم للطلبات</span>
+          </div>
+        </div>
+
+        <div class="feature-media-wrap reveal-media">
+          <div class="media-glow"></div>
+          <div class="media-frame drop-zone" data-slot="2">
+            <div class="window-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="window-title">الأصدقاء والمعرف الرقمي</span>
+            </div>
+            <div class="media-viewport">
+              <img id="img-slot-2" src="" alt="إضافة الأصدقاء والـ ID من 10 أرقام" style="display:none;" />
+              <div class="placeholder-ui" id="ph-slot-2">
+                <div class="placeholder-icon">🆔</div>
+                <div class="placeholder-title">2. الأصدقاء والـ ID من 10 أرقام والطلبات</div>
+                <div class="placeholder-hint">اسحب الصورة المتحركة (GIF / PNG / MP4) وأفلتها هنا، أو اضغط زر الرفع بالأسفل</div>
+              </div>
+              <button class="upload-trigger" onclick="triggerUpload(2)">📁 اختيار صورة / GIF</button>
+              <input type="file" id="file-slot-2" accept="image/*,video/mp4,video/webm" hidden onchange="handleFileSelect(event, 2)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) الخلفيات والمظهر وتعتيم الخلفية -->
+    <section class="stage" id="feature-3">
+      <div class="feature-grid">
+        <div class="feature-info reveal-text">
+          <div class="step-badge">
+            <span class="step-num">03</span>
+            <span>الخلفيات والمظهر</span>
+          </div>
+          <h2 class="feature-title">مساحتك الخاصة.. بمظهرك المفضل</h2>
+          <p class="feature-desc">
+            اختر من تدرجات الألوان الجاهزة أو ارفع صورة خلفية مخصصة تُحفظ في السحابة لجميع أجهزتك، مع شريط ذكي للتحكم بدرجة التعتيم لراحة العين.
+          </p>
+          <div class="feature-tags">
+            <span class="tag"><span class="tag-dot" style="background: var(--amber);"></span>ثيمات وتدرجات داكنة</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--primary);"></span>خلفية مخصصة محفوظة سحابياً</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--cyan);"></span>معاينة درجة التعتيم</span>
+          </div>
+        </div>
+
+        <div class="feature-media-wrap reveal-media">
+          <div class="media-glow"></div>
+          <div class="media-frame drop-zone" data-slot="3">
+            <div class="window-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="window-title">تخصيص الخلفية والمظهر</span>
+            </div>
+            <div class="media-viewport">
+              <img id="img-slot-3" src="" alt="الخلفيات والمظهر وتعتيم الخلفية" style="display:none;" />
+              <div class="placeholder-ui" id="ph-slot-3">
+                <div class="placeholder-icon">🎨</div>
+                <div class="placeholder-title">3. الخلفيات والمظهر وتعتيم الخلفية</div>
+                <div class="placeholder-hint">اسحب الصورة المتحركة (GIF / PNG / MP4) وأفلتها هنا، أو اضغط زر الرفع بالأسفل</div>
+              </div>
+              <button class="upload-trigger" onclick="triggerUpload(3)">📁 اختيار صورة / GIF</button>
+              <input type="file" id="file-slot-3" accept="image/*,video/mp4,video/webm" hidden onchange="handleFileSelect(event, 3)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) عزل الضوضاء ومكتبة الميمز والأصوات -->
+    <section class="stage reverse" id="feature-4">
+      <div class="feature-grid">
+        <div class="feature-info reveal-text">
+          <div class="step-badge">
+            <span class="step-num">04</span>
+            <span>الصوتيات والتفاعل</span>
+          </div>
+          <h2 class="feature-title">صوت نقي بلا ضوضاء.. ومكتبة ميمز وأصوات</h2>
+          <p class="feature-desc">
+            تقنية عزل الضوضاء المدمجة تمنحك مكالمات صافية تلقائياً، مع لوحة Soundboard للمقاطع الصوتية ومكتبة ميمز شخصية جاهزة للإرسال الفوري.
+          </p>
+          <div class="feature-tags">
+            <span class="tag"><span class="tag-dot" style="background: var(--emerald);"></span>عزل ضوضاء تلقائي</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--primary);"></span>30 مقطع Soundboard</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--cyan);"></span>مكتبة ميمز و GIF فورية</span>
+          </div>
+        </div>
+
+        <div class="feature-media-wrap reveal-media">
+          <div class="media-glow"></div>
+          <div class="media-frame drop-zone" data-slot="4">
+            <div class="window-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="window-title">عزل الضوضاء ومكتبة الميمز والأصوات</span>
+            </div>
+            <div class="media-viewport">
+              <img id="img-slot-4" src="" alt="عزل الضوضاء ومكتبة الميمز والأصوات" style="display:none;" />
+              <div class="placeholder-ui" id="ph-slot-4">
+                <div class="placeholder-icon">🎙️</div>
+                <div class="placeholder-title">4. عزل الضوضاء ومكتبة الميمز والأصوات</div>
+                <div class="placeholder-hint">اسحب الصورة المتحركة (GIF / PNG / MP4) وأفلتها هنا، أو اضغط زر الرفع بالأسفل</div>
+              </div>
+              <button class="upload-trigger" onclick="triggerUpload(4)">📁 اختيار صورة / GIF</button>
+              <input type="file" id="file-slot-4" accept="image/*,video/mp4,video/webm" hidden onchange="handleFileSelect(event, 4)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) إدارة الحظر وصلاحيات VIP -->
+    <section class="stage" id="feature-5">
+      <div class="feature-grid">
+        <div class="feature-info reveal-text">
+          <div class="step-badge">
+            <span class="step-num">05</span>
+            <span>الأمان والإدارة المتقدمة</span>
+          </div>
+          <h2 class="feature-title">تحكم كامل عبر إدارة الحظر وصلاحيات VIP</h2>
+          <p class="feature-desc">
+            احمِ تجربتك بحظر الأشخاص أو إخفاء السيرفرات المزعجة، وامنح أعضاءك الموثوقين رتبة VIP لإدارة السيرفر وتنظيمه بأمان ومرونة تامة.
+          </p>
+          <div class="feature-tags">
+            <span class="tag"><span class="tag-dot" style="background: var(--rose);"></span>حظر الأشخاص والسيرفرات</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--primary);"></span>منح وسحب رتبة VIP</span>
+            <span class="tag"><span class="tag-dot" style="background: var(--amber);"></span>صلاحيات إدارية مستقلة</span>
+          </div>
+        </div>
+
+        <div class="feature-media-wrap reveal-media">
+          <div class="media-glow"></div>
+          <div class="media-frame drop-zone" data-slot="5">
+            <div class="window-bar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="window-title">إدارة الحظر وصلاحيات VIP</span>
+            </div>
+            <div class="media-viewport">
+              <img id="img-slot-5" src="" alt="إدارة الحظر وصلاحيات VIP" style="display:none;" />
+              <div class="placeholder-ui" id="ph-slot-5">
+                <div class="placeholder-icon">🛡️</div>
+                <div class="placeholder-title">5. إدارة الحظر وصلاحيات VIP</div>
+                <div class="placeholder-hint">اسحب الصورة المتحركة (GIF / PNG / MP4) وأفلتها هنا، أو اضغط زر الرفع بالأسفل</div>
+              </div>
+              <button class="upload-trigger" onclick="triggerUpload(5)">📁 اختيار صورة / GIF</button>
+              <input type="file" id="file-slot-5" accept="image/*,video/mp4,video/webm" hidden onchange="handleFileSelect(event, 5)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخاتمة -->
+    <section class="stage" id="outro">
+      <div class="outro-card reveal-text">
+        <div class="hero-pill" style="margin-bottom: 18px;">
+          <span class="pulse-dot"></span>
+          <span>متاح الآن مجاناً عبر الويب والتطبيق</span>
+        </div>
+        <h2 class="hero-title" style="font-size: clamp(2rem, 4.5vw, 3.4rem);">
+          ابدأ مجتمعك الآن مع <span class="gradient-text">ثابت شات</span>
+        </h2>
+        <p class="hero-subtitle" style="margin-bottom: 24px;">
+          سيرفرات خاصة، صوت نقي، مشاركة شاشة فائقة الوضوح، وتخصيص بلا قيود.
+        </p>
+        <div class="hero-actions">
+          <a href="https://thabet-chat.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">
+            🚀 افتح ثابت شات الآن
+          </a>
+          <button class="btn btn-glass" onclick="scrollToSection('hero')">
+            ↺ إعادة العرض
+          </button>
+        </div>
+        <div class="outro-domain">thabet-chat.vercel.app</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط استوديو الفيديو العائم -->
+  <div class="studio-dock" id="studioDock">
+    <button class="studio-btn" id="autoPlayBtn" onclick="toggleAutoPlay()">
+      ▶ تشغيل تلقائي للإعلان
+    </button>
+    <select class="studio-select" id="slideDuration" title="مدة عرض كل ميزة">
+      <option value="4000">4 ثوانٍ / ميزة</option>
+      <option value="6000" selected>6 ثوانٍ / ميزة</option>
+      <option value="8500">8.5 ثوانٍ / ميزة</option>
+    </select>
+    <button class="studio-btn" onclick="toggleCleanMode()" title="أو اضغط حرف H">
+      🎬 إخفاء الأدوات للتسجيل (H)
+    </button>
+  </div>
+
+  <script>
+    const stages = Array.from(document.querySelectorAll('section.stage'));
+    const navDots = Array.from(document.querySelectorAll('.nav-dot'));
+    const progressBar = document.getElementById('adProgressBar');
+
+    // مراقبة ظهور الأقسام بسلاسة
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          const id = entry.target.getAttribute('id');
+          navDots.forEach(dot => {
+            dot.classList.toggle('active', dot.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    stages.forEach(s => observer.observe(s));
+
+    // شريط التقدم عند التمرير
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+    });
+
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // وضع العرض التلقائي لتسجيل الفيديو الإعلاني
+    let autoPlayTimer = null;
+    let currentStep = 0;
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      currentStep = 0;
+      scrollToSection(stages[0].id);
+      const btn = document.getElementById('autoPlayBtn');
+      btn.classList.add('active');
+      btn.textContent = '⏸ إيقاف العرض التلقائي';
+
+      const duration = parseInt(document.getElementById('slideDuration').value, 10);
+      autoPlayTimer = setInterval(() => {
+        currentStep++;
+        if (currentStep >= stages.length) {
+          stopAutoPlay();
+          return;
+        }
+        stages[currentStep].scrollIntoView({ behavior: 'smooth' });
+      }, duration);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      const btn = document.getElementById('autoPlayBtn');
+      btn.classList.remove('active');
+      btn.textContent = '▶ تشغيل تلقائي للإعلان';
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayTimer) stopAutoPlay();
+      else startAutoPlay();
+    }
+
+    // الوضع النظيف للتسجيل (إخفاء الأزرار)
+    function toggleCleanMode() {
+      const isClean = document.body.classList.toggle('clean-record');
+      if (isClean) {
+        const toast = document.getElementById('cleanToast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'h') {
+        toggleCleanMode();
+      } else if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'SELECT') {
+        e.preventDefault();
+        toggleAutoPlay();
+      }
+    });
+
+    // رفع الصور أو الفيديوهات المتحركة لكل بطاقة (بالزر أو السحب والإفلات)
+    function triggerUpload(slot) {
+      document.getElementById(`file-slot-${slot}`).click();
+    }
+
+    function handleFileSelect(event, slot) {
+      const file = event.target.files[0];
+      if (file) loadMediaIntoSlot(file, slot);
+    }
+
+    function loadMediaIntoSlot(file, slot) {
+      const url = URL.createObjectURL(file);
+      const frame = document.querySelector(`.drop-zone[data-slot="${slot}"]`);
+      const viewport = frame.querySelector('.media-viewport');
+      const placeholder = document.getElementById(`ph-slot-${slot}`);
+      const existingImg = document.getElementById(`img-slot-${slot}`);
+      const existingVideo = viewport.querySelector('video');
+
+      if (placeholder) placeholder.style.display = 'none';
+      if (existingVideo) existingVideo.remove();
+
+      if (file.type.startsWith('video/')) {
+        existingImg.style.display = 'none';
+        const video = document.createElement('video');
+        video.src = url;
+        video.autoplay = true;
+        video.loop = true;
+        video.muted = true;
+        video.playsInline = true;
+        viewport.insertBefore(video, viewport.firstChild);
+      } else {
+        existingImg.src = url;
+        existingImg.style.display = 'block';
+      }
+    }
+
+    // تفعيل السحب والإفلات على جميع البطاقات الخمس
+    document.querySelectorAll('.drop-zone').forEach(zone => {
+      const slot = zone.dataset.slot;
+
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+      });
+
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('drag-over');
+      });
+
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const file = e.dataTransfer.files[0];
+        if (file) loadMediaIntoSlot(file, slot);
+      });
+    });
+  </script>
+</body>
+</html>
